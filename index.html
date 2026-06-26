@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Safe from TikTok Scams — A Guide for Seniors (Singapore)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181d;
+    --paper:#FBF6EE;
+    --card:#ffffff;
+    --trust:#0E6B7D;       /* calm teal-blue = official, trustworthy */
+    --trust-dark:#0A4F5C;
+    --danger:#C62828;      /* red = scam / stop */
+    --danger-soft:#FDECEC;
+    --amber:#C97A00;       /* caution */
+    --amber-soft:#FFF4E0;
+    --safe:#2E7D32;        /* green = do this / safe */
+    --safe-soft:#E8F5E9;
+    --line:#E4DCCD;
+    --muted:#5b5650;
+    --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Deck shell ---------- */
+  .deck{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:24px 18px 130px;
+  }
+  .slide{
+    display:none;
+    width:100%;
+    max-width:920px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:0 14px 40px rgba(20,30,40,.10);
+    overflow:hidden;
+    animation:fade .35s ease;
+  }
+  .slide.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){
+    .slide{animation:none;}
+  }
+
+  /* coloured category band at top of each slide */
+  .band{
+    padding:14px 30px;
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:.5px;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-transform:uppercase;
+  }
+  .band .ico{font-size:26px;line-height:1;}
+  .band.t-trust{background:var(--trust);}
+  .band.t-danger{background:var(--danger);}
+  .band.t-amber{background:var(--amber);}
+  .band.t-safe{background:var(--safe);}
+
+  .body{padding:34px 38px 40px;}
+  @media (max-width:640px){ .body{padding:24px 22px 30px;} }
+
+  h1{font-size:46px;line-height:1.1;margin:0 0 14px;font-weight:900;letter-spacing:-.5px;}
+  h2{font-size:36px;line-height:1.15;margin:0 0 16px;font-weight:900;letter-spacing:-.4px;}
+  p{font-size:23px;margin:0 0 16px;}
+  .lead{font-size:25px;}
+  strong{font-weight:800;}
+
+  .big-number{
+    font-size:78px;
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-2px;
+    margin:6px 0 4px;
+  }
+  .big-number.red{color:var(--danger);}
+  .big-number.teal{color:var(--trust);}
+  .num-label{font-size:24px;font-weight:700;color:var(--muted);margin-bottom:22px;}
+
+  /* step list */
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 8px;}
+  ol.steps li{
+    counter-increment:s;
+    position:relative;
+    font-size:23px;
+    padding:14px 0 14px 60px;
+    border-bottom:1px dashed var(--line);
+  }
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;
+    top:12px;
+    width:42px;height:42px;
+    background:var(--trust);
+    color:#fff;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:22px;
+  }
+
+  /* tick / cross lists */
+  ul.checks{list-style:none;padding:0;margin:14px 0;}
+  ul.checks li{
+    font-size:23px;
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  ul.checks li:last-child{border-bottom:none;}
+  ul.checks li .mk{flex:0 0 auto;font-size:28px;line-height:1.2;}
+  li.no .mk{color:var(--danger);}
+  li.yes .mk{color:var(--safe);}
+
+  .callout{
+    border-radius:16px;
+    padding:20px 22px;
+    font-size:23px;
+    margin:18px 0;
+    border-left:8px solid;
+  }
+  .callout.danger{background:var(--danger-soft);border-color:var(--danger);}
+  .callout.amber{background:var(--amber-soft);border-color:var(--amber);}
+  .callout.safe{background:var(--safe-soft);border-color:var(--safe);}
+
+  /* the story quote */
+  .story{
+    background:var(--amber-soft);
+    border-radius:18px;
+    padding:24px 26px;
+    font-size:24px;
+    font-style:italic;
+    margin:14px 0;
+  }
+
+  /* helpline block */
+  .helpline{
+    background:var(--trust);
+    color:#fff;
+    border-radius:20px;
+    padding:26px;
+    text-align:center;
+    margin:18px 0;
+  }
+  .helpline .hl-num{font-size:64px;font-weight:900;line-height:1;letter-spacing:1px;}
+  .helpline .hl-sub{font-size:22px;margin-top:8px;opacity:.95;}
+
+  /* source / citation pill */
+  .source{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:2px solid var(--line);
+    font-size:17px;
+    color:var(--muted);
+  }
+  .source b{color:var(--ink);}
+  .source a{
+    color:var(--trust-dark);
+    font-weight:800;
+    word-break:break-word;
+  }
+  .source a:hover,.source a:focus{text-decoration:underline;}
+
+  .traffic{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0;}
+  .traffic .tl{
+    flex:1 1 220px;
+    border-radius:16px;
+    padding:18px 18px;
+    color:#fff;
+    font-size:22px;
+  }
+  .traffic .tl b{display:block;font-size:26px;font-weight:900;margin-bottom:6px;}
+  .tl.r{background:var(--danger);}
+  .tl.a{background:var(--amber);}
+  .tl.g{background:var(--safe);}
+
+  .pretitle{
+    display:inline-block;
+    background:var(--danger);
+    color:#fff;
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:1px;
+    padding:8px 16px;
+    border-radius:999px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .cover-meta{font-size:21px;color:var(--muted);margin-top:24px;}
+  .flag-emoji{font-size:30px;}
+
+  /* ---------- Navigation bar ---------- */
+  .nav{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:rgba(251,246,238,.96);
+    backdrop-filter:blur(8px);
+    border-top:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    padding:14px 16px;
+    z-index:50;
+  }
+  .nav button{
+    font-family:var(--font);
+    font-size:22px;
+    font-weight:800;
+    border:none;
+    border-radius:14px;
+    padding:16px 26px;
+    cursor:pointer;
+    background:var(--trust);
+    color:#fff;
+    min-width:150px;
+    box-shadow:0 4px 0 var(--trust-dark);
+    transition:transform .08s;
+  }
+  .nav button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--trust-dark);}
+  .nav button:focus-visible{outline:4px solid #ffcf66;outline-offset:3px;}
+  .nav button[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none;}
+  .counter{
+    font-size:22px;
+    font-weight:800;
+    color:var(--ink);
+    min-width:96px;
+    text-align:center;
+  }
+  .progress{
+    position:fixed;top:0;left:0;height:7px;background:var(--safe);
+    width:0;z-index:60;transition:width .25s;
+  }
+  .hint{
+    position:fixed;bottom:96px;left:0;right:0;text-align:center;
+    font-size:16px;color:var(--muted);z-index:40;pointer-events:none;
+  }
+
+  @media (max-width:640px){
+    h1{font-size:36px;} h2{font-size:29px;}
+    p,ol.steps li,ul.checks li{font-size:21px;}
+    .big-number{font-size:60px;}
+    .helpline .hl-num{font-size:52px;}
+    .nav button{min-width:120px;padding:14px 16px;font-size:20px;}
+  }
+
+  /* ---------- Print = handout (all slides stacked) ---------- */
+  @media print{
+    .nav,.hint,.progress{display:none !important;}
+    .deck{padding:0;}
+    .slide{display:block !important;page-break-after:always;box-shadow:none;margin:0 0 16px;max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1. COVER -->
+  <section class="slide active">
+    <div class="band t-trust"><span class="ico">🛡️</span> Stay Safe Online</div>
+    <div class="body">
+      <span class="pretitle">For our seniors • Singapore</span>
+      <h1>Scams on TikTok — and how to stay safe</h1>
+      <p class="lead">TikTok is fun for watching videos. But scammers also use it to trick people — especially seniors. Today we learn the <strong>real tricks</strong> they use, and the <strong>simple steps</strong> to stay safe.</p>
+      <div class="traffic">
+        <div class="tl r"><b>STOP</b>Don't rush. Scammers love to hurry you.</div>
+        <div class="tl a"><b>CHECK</b>Ask family or call 1799 first.</div>
+        <div class="tl g"><b>TELL</b>Tell someone you trust before paying.</div>
+      </div>
+      <p class="cover-meta">Use the <strong>Next ▶</strong> button below, or the arrow keys, to move through the slides.</p>
+    </div>
+  </section>
+
+  <!-- 2. WHY IT MATTERS -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">💰</span> Why this matters to us</div>
+    <div class="body">
+      <h2>Seniors lose the most money to scams</h2>
+      <div class="big-number red">$37,053</div>
+      <div class="num-label">Average amount lost <strong>per elderly victim</strong> in 2025 — the highest of any age group.</div>
+      <p>Younger people are scammed more often, but when a <strong>senior</strong> is scammed, the loss is usually much bigger. Often it is life savings or retirement money.</p>
+      <div class="callout danger"><strong>The good news:</strong> Almost every scam can be stopped if you <strong>pause and check</strong> before sending money or tapping a link.</div>
+      <div class="source">
+        <b>Source:</b> Singapore Police Force — “Scams and Cybercrime Fell by Almost a Quarter in 2025”, Police Life (Feb 2026).<br>
+        <a href="https://www.police.gov.sg/Media-Hub/Police-Life/2026/02/Scams-and-Cybercrime-Fell-by-Almost-a-Quarter-in-2025" target="_blank" rel="noopener">police.gov.sg › Police Life › 2025 Scam Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RISING ON TIKTOK -->
+  <section class="slide">
+    <div class="band t-amber"><span class="ico">📈</span> Scams are growing on TikTok</div>
+    <div class="body">
+      <h2>More scams are happening on TikTok</h2>
+      <div class="big-number teal">+37.8%</div>
+      <div class="num-label">More scams happened on <strong>TikTok in 2025</strong> compared to 2024.</div>
+      <p>While scams on other apps like Facebook and WhatsApp went <strong>down</strong>, scams on TikTok went <strong>up</strong>. Scammers follow people — and many of us now watch TikTok.</p>
+      <div class="callout amber">A short, exciting video can hide a scam. Just because it looks professional <strong>does not</strong> mean it is real.</div>
+      <div class="source">
+        <b>Source:</b> Singapore Police Force — Annual Scam and Cybercrime Brief 2025 (Feb 2026).<br>
+        <a href="https://www.police.gov.sg/Media-Hub/Police-Life/2026/02/Scams-and-Cybercrime-Fell-by-Almost-a-Quarter-in-2025" target="_blank" rel="noopener">police.gov.sg › 2025 Scam &amp; Cybercrime Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SCAM 1: RETIREE GROUP MALWARE -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">⚠️</span> Trick #1 — The "Retirees Group" trap</div>
+    <div class="body">
+      <h2>"Join our retirees group!" — then they steal from you</h2>
+      <p class="lead">This is the <strong>newest</strong> trick aimed straight at seniors. Police warned about it in <strong>June 2026</strong>.</p>
+      <ol class="steps">
+        <li>You see a TikTok or Facebook ad about <strong>fun activities for senior citizens</strong>.</li>
+        <li>You leave your phone number to "express interest".</li>
+        <li>A scammer messages you on <strong>WhatsApp</strong> and tells you to download a file (called an <strong>APK</strong>) to "see the activities".</li>
+        <li>That file is <strong>malware</strong>. It quietly removes your <strong>Singpass</strong> and <strong>ScamShield</strong> apps and lets scammers raise your bank limit and take your money.</li>
+        <li>Then they call you, pretending to be from the <strong>Ministry of Law</strong> or the <strong>Police Anti-Scam Centre</strong>.</li>
+      </ol>
+      <div class="callout danger"><strong>Golden rule:</strong> Never download an <strong>APK file</strong> or any app sent through WhatsApp, TikTok or a website. Only use the official <strong>App Store</strong> or <strong>Google Play Store</strong>.</div>
+      <div class="callout amber"><strong>📺 Real example to show:</strong> The Police released <strong>actual screenshots</strong> of these fake "senior activities" ads on TikTok and Facebook. Show them so seniors learn to recognise the look. <a href="https://www.police.gov.sg/Media-Hub/News/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens" target="_blank" rel="noopener" style="font-weight:800;color:#0A4F5C;">See the real ads (SPF advisory — scroll to “Annex A”)</a></div>
+      <div class="source">
+        <b>Source:</b> Singapore Police Force advisory — “Malware-Enabled Scams on Android Devices Targeting Senior Citizens”, 18 June 2026. <em>(At least 8 cases, $69,000 lost since 1 April 2026.)</em><br>
+        <a href="https://www.police.gov.sg/Media-Hub/News/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens" target="_blank" rel="noopener">police.gov.sg › News › 18 June 2026 advisory</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SCAM 2: LIKE VIDEOS EARN MONEY -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">⚠️</span> Trick #2 — "Like videos, earn money"</div>
+    <div class="body">
+      <h2>"Earn $200 a day just by liking videos"</h2>
+      <ol class="steps">
+        <li>An ad or message says you can earn easy money doing simple tasks, like <strong>liking TikTok videos</strong>.</li>
+        <li>You are added to a <strong>Telegram</strong> or <strong>WhatsApp</strong> group.</li>
+        <li>At first you receive <strong>small real payments</strong> — this is the bait to make you trust them.</li>
+        <li>Then they ask you to <strong>"top up"</strong> or <strong>"invest"</strong> your own money to unlock bigger earnings.</li>
+        <li>Once you pay the bigger amount, the money — and the scammers — <strong>disappear</strong>.</li>
+      </ol>
+      <div class="callout danger"><strong>Remember:</strong> No real job asks <strong>you</strong> to pay money first in order to get paid. If you must pay to earn — it is a scam.</div>
+      <div class="callout amber"><strong>📺 Real example to show:</strong> The official ScamShield <strong>Job Scams</strong> page shows real chat screenshots of this exact trick (task jobs that ask you to pay first). <a href="https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/job-scams/" target="_blank" rel="noopener" style="font-weight:800;color:#0A4F5C;">scamshield.gov.sg › Job Scams</a></div>
+      <div class="source">
+        <b>Source:</b> ScamShield (Singapore Government / SPF) — “Job Scams”. Tasks like liking posts or making advance purchases for commission; <strong>likely a scam if you must pay or transfer money first</strong>.<br>
+        <a href="https://www.scamshield.gov.sg/i-want-protection-from-scams/learn-to-recognise-scams/job-scams/" target="_blank" rel="noopener">scamshield.gov.sg › Learn about scams › Job Scams</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SCAM 3: REAL STORY -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">📰</span> Trick #3 — A real Singapore story</div>
+    <div class="body">
+      <h2>She lost more than $100,000 from one TikTok ad</h2>
+      <p>A <strong>57-year-old woman</strong> in Singapore clicked a TikTok ad promising easy money. She was asked to be an "agent" — placing orders for an online store, paying upfront, and earning commission.</p>
+      <div class="story">"At first I received small orders worth a few hundred dollars… I transferred the money and successfully withdrew my commission twice." — so she trusted them, and kept going.</div>
+      <p>As the orders grew to <strong>tens of thousands of dollars</strong>, she kept topping up. In the end she lost her <strong>life savings</strong> and even borrowed from family, friends, banks and loan companies.</p>
+      <div class="callout danger">Small early "winnings" are a <strong>trap</strong>. They are bait to make you put in much more later.</div>
+      <div class="callout amber"><strong>📰 Real example to show:</strong> Read the victim's own words in this Singapore news report — a 57-year-old who lost over $100,000 after one TikTok ad. <a href="https://theindependent.sg/singapore-woman-loses-over-s100000-in-tiktok-online-store-scam/" target="_blank" rel="noopener" style="font-weight:800;color:#0A4F5C;">Read the real case (The Independent SG)</a></div>
+      <div class="source">
+        <b>Source:</b> The Independent Singapore — “Singapore woman loses over S$100,000 in TikTok ‘online store’ scam” (Dec 2025). Police are investigating.<br>
+        <a href="https://theindependent.sg/singapore-woman-loses-over-s100000-in-tiktok-online-store-scam/" target="_blank" rel="noopener">theindependent.sg › TikTok online-store scam</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SCAM 4: FAKE INVESTMENT / DEEPFAKE -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">⚠️</span> Trick #4 — Fake "experts" &amp; deepfakes</div>
+    <div class="body">
+      <h2>"Guaranteed profits" — even from fake videos of our leaders</h2>
+      <p>Some accounts pretend to be rich "financial advisors" promising <strong>guaranteed returns</strong>. Worse, scammers now use <strong>deepfake</strong> (AI fake) videos that make our own leaders — like <strong>PM Lawrence Wong</strong> — appear to promote an "investment". It looks and sounds real, but it is <strong>completely fake</strong>.</p>
+      <ul class="checks">
+        <li class="no"><span class="mk">✘</span><span>They <strong>guarantee</strong> profit with "no risk".</span></li>
+        <li class="no"><span class="mk">✘</span><span>A video where the <strong>lips don't quite match</strong> the voice = likely a deepfake.</span></li>
+        <li class="no"><span class="mk">✘</span><span>Our government leaders will <strong>NEVER</strong> ask you to invest money.</span></li>
+      </ul>
+      <div class="callout amber"><strong>📺 Real example to show:</strong> The Straits Times posted the actual deepfake of DPM/PM Lawrence Wong — watch how the mouth is altered. <a href="https://www.tiktok.com/@straitstimes/video/7317230519077424386" target="_blank" rel="noopener" style="font-weight:800;color:#0A4F5C;">ST on TikTok</a> &nbsp;•&nbsp; <a href="https://www.tiktok.com/@asiaone/video/7317929207294725378" target="_blank" rel="noopener" style="font-weight:800;color:#0A4F5C;">AsiaOne on TikTok</a></div>
+      <div class="callout safe"><strong>Do this instead:</strong> Before putting in any money, check the <strong>MAS Investor Alert List</strong>. If unsure about a video, call <strong>1799</strong>.</div>
+      <div class="source">
+        <b>Sources:</b> Singapore Police Force — deepfake Zoom impersonation of senior officials (16 May 2026); MAS Investor Alert List.<br>
+        <a href="https://www.police.gov.sg/media-hub/news/2026/05/20260516_footage_from_zoom_video_conference_involving_impersonation_of_senior_government_officials" target="_blank" rel="noopener">police.gov.sg › deepfake advisory</a> &nbsp;•&nbsp;
+        <a href="https://www.mas.gov.sg/investor-alert-list" target="_blank" rel="noopener">mas.gov.sg › Investor Alert List</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RED FLAGS -->
+  <section class="slide">
+    <div class="band t-amber"><span class="ico">🚩</span> How to spot a scam</div>
+    <div class="body">
+      <h2>Warning signs — if you see these, STOP</h2>
+      <ul class="checks">
+        <li class="no"><span class="mk">🚩</span><span>Promises of <strong>easy money</strong> or <strong>guaranteed returns</strong>.</span></li>
+        <li class="no"><span class="mk">🚩</span><span>Asked to <strong>download a file or app</strong> sent by message.</span></li>
+        <li class="no"><span class="mk">🚩</span><span>Asked to <strong>pay money first</strong> to receive a job, prize or refund.</span></li>
+        <li class="no"><span class="mk">🚩</span><span>Asked for your <strong>OTP, password, Singpass, or bank details</strong>.</span></li>
+        <li class="no"><span class="mk">🚩</span><span>Chat moved to <strong>WhatsApp / Telegram</strong> and they <strong>rush</strong> you.</span></li>
+        <li class="no"><span class="mk">🚩</span><span>A "government officer" calls about your bank account or a "case".</span></li>
+      </ul>
+      <div class="callout amber"><strong>Real police and banks will never</strong> ask you to download an app, share your OTP, or move money to "keep it safe".</div>
+      <div class="source">
+        <b>Source:</b> Based on Singapore Police Force scam advisories and ScamShield public guidance.<br>
+        <a href="https://www.scamshield.gov.sg" target="_blank" rel="noopener">scamshield.gov.sg</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GOLDEN RULES -->
+  <section class="slide">
+    <div class="band t-safe"><span class="ico">✅</span> Your simple safety rules</div>
+    <div class="body">
+      <h2>5 rules that keep you safe</h2>
+      <ul class="checks">
+        <li class="yes"><span class="mk">✔</span><span><strong>Never download</strong> apps or APK files from a link, message or website. Use only the official App Store / Play Store.</span></li>
+        <li class="yes"><span class="mk">✔</span><span><strong>Never give</strong> your OTP, password, Singpass or bank details to anyone.</span></li>
+        <li class="yes"><span class="mk">✔</span><span><strong>Never pay first</strong> to earn money, claim a prize, or get a refund.</span></li>
+        <li class="yes"><span class="mk">✔</span><span><strong>Slow down.</strong> Real offers can wait. Pressure to hurry means scam.</span></li>
+        <li class="yes"><span class="mk">✔</span><span><strong>Tell someone</strong> — a child, neighbour, or call 1799 — before sending any money.</span></li>
+      </ul>
+      <div class="callout safe">When in doubt — <strong>don't</strong>. It is always okay to say "I need to check first" and hang up.</div>
+      <div class="source">
+        <b>Source:</b> Singapore Police Force &amp; ScamShield — public anti-scam advice.<br>
+        <a href="https://www.scamshield.gov.sg" target="_blank" rel="noopener">scamshield.gov.sg</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ACT + HELPLINE -->
+  <section class="slide">
+    <div class="band t-trust"><span class="ico">📞</span> Get help — it's free</div>
+    <div class="body">
+      <h2>Not sure if it's a scam? Just check.</h2>
+      <div class="helpline">
+        <div class="hl-num">1799</div>
+        <div class="hl-sub">Call or WhatsApp the <strong>ScamShield Helpline</strong> — free, anytime, in your language.</div>
+      </div>
+      <ul class="checks">
+        <li class="yes"><span class="mk">📱</span><span><strong>ADD</strong> the free <strong>ScamShield app</strong> to block scam calls and check suspicious messages.</span></li>
+        <li class="yes"><span class="mk">☎️</span><span><strong>CHECK</strong> by calling <strong>1799</strong> if you are unsure about a call, message or offer.</span></li>
+        <li class="yes"><span class="mk">👨‍👩‍👧</span><span><strong>TELL</strong> a family member or friend <strong>before</strong> you pay or click anything.</span></li>
+      </ul>
+      <div class="source">
+        <b>Official:</b> ScamShield (a Singapore Government / SPF resource).<br>
+        <a href="https://www.scamshield.gov.sg" target="_blank" rel="noopener">scamshield.gov.sg</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. ALREADY SCAMMED -->
+  <section class="slide">
+    <div class="band t-danger"><span class="ico">🆘</span> If you think you were scammed</div>
+    <div class="body">
+      <h2>Don't panic — act quickly</h2>
+      <p class="lead">If you downloaded a file or shared details and your phone may be infected:</p>
+      <ol class="steps">
+        <li>Turn on <strong>Flight Mode</strong> on your phone right away.</li>
+        <li>Make sure <strong>Wi-Fi is also switched off</strong> — do not turn it back on.</li>
+        <li>Use <strong>another device</strong> to check your bank, Singpass and CPF for anything you did not do.</li>
+        <li><strong>Do not</strong> do a factory reset — it can erase evidence the police need.</li>
+        <li>Call your <strong>bank</strong> to freeze your account, then report to the <strong>Police</strong>.</li>
+      </ol>
+      <div class="callout danger"><strong>Report &amp; help:</strong> Police emergency <strong>999</strong> &nbsp;•&nbsp; ScamShield Helpline <strong>1799</strong> &nbsp;•&nbsp; Report online at police.gov.sg.</div>
+      <div class="source">
+        <b>Source:</b> Singapore Police Force advisory — steps to take if your device may be infected (18 June 2026).<br>
+        <a href="https://www.police.gov.sg/Media-Hub/News/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens" target="_blank" rel="noopener">police.gov.sg › 18 June 2026 advisory</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. RECAP + SOURCES -->
+  <section class="slide">
+    <div class="band t-safe"><span class="ico">🎯</span> Remember three words</div>
+    <div class="body">
+      <h2>STOP · CHECK · TELL</h2>
+      <div class="traffic">
+        <div class="tl r"><b>STOP</b>Don't rush. Don't download. Don't pay yet.</div>
+        <div class="tl a"><b>CHECK</b>Call 1799 or use the ScamShield app.</div>
+        <div class="tl g"><b>TELL</b>Tell family or a friend before you act.</div>
+      </div>
+      <p class="lead">If you remember nothing else, remember these three words. They will protect your money and your peace of mind.</p>
+      <div class="source">
+        <b>All sources used in this guide:</b><br>
+        • SPF, “Scams &amp; Cybercrime Fell by Almost a Quarter in 2025” —
+        <a href="https://www.police.gov.sg/Media-Hub/Police-Life/2026/02/Scams-and-Cybercrime-Fell-by-Almost-a-Quarter-in-2025" target="_blank" rel="noopener">link</a><br>
+        • SPF advisory, malware scams targeting seniors (18 Jun 2026) —
+        <a href="https://www.police.gov.sg/Media-Hub/News/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens" target="_blank" rel="noopener">link</a><br>
+        • The Independent SG, $100k TikTok online-store scam (Dec 2025) —
+        <a href="https://theindependent.sg/singapore-woman-loses-over-s100000-in-tiktok-online-store-scam/" target="_blank" rel="noopener">link</a><br>
+        • Lock.pub, TikTok scams in Singapore (Mar 2026) —
+        <a href="https://lock.pub/en/blog/tiktok-scam-singapore" target="_blank" rel="noopener">link</a><br>
+        • MAS Investor Alert List —
+        <a href="https://www.mas.gov.sg/investor-alert-list" target="_blank" rel="noopener">link</a><br>
+        • ScamShield (SPF) —
+        <a href="https://www.scamshield.gov.sg" target="_blank" rel="noopener">link</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint" id="hint">Tip: use ← → arrow keys, swipe, or the buttons below</div>
+
+<nav class="nav">
+  <button id="prev" type="button">◀ Back</button>
+  <span class="counter" id="counter">1 / 12</span>
+  <button id="next" type="button">Next ▶</button>
+</nav>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var hint = document.getElementById('hint');
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, idx){ s.classList.toggle('active', idx === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    prev.disabled = (i === 0);
+    next.disabled = (i === slides.length - 1);
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(i > 0 && hint){ hint.style.display = 'none'; }
+  }
+
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ show(i + 1); }
+    if(e.key === 'ArrowLeft'  || e.key === 'PageUp'){ show(i - 1); }
+    if(e.key === 'Home'){ show(0); }
+    if(e.key === 'End'){ show(slides.length - 1); }
+  });
+
+  // touch swipe
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 60){ show(i + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  }, {passive:true});
+
+  show(0);
+</script>
+</body>
+</html>
